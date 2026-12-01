@@ -1,2 +1,45 @@
-# choppah-smk37-pro
-Beta: CHOPPAH (Amen-break chopper) ported to the M-VAVE SMK-37 Pro keyboard
+# CHOPPAH for M-VAVE SMK-37 Pro — beta
+
+An unofficial port of [CHOPPAH](https://github.com/profikid/fm1-break-choppah) (profikid's Amen-break chopper for the
+M-VAVE FM-1) to the **M-VAVE SMK-37 Pro** keyboard, made with the
+[fm1-to-smk37 port kit](https://github.com/genkigenki/fm1-to-smk37). **Beta: tested on one unit only.**
+
+- 6 built-in breaks; white keys = slices (velocity, hold to loop), black keys = MATHCORE scenes
+- 16 pads = performance FX (rolls, reverse, glitch, half, tape stop, gate, filter, dub, FX library), velocity = amount
+- K1 MASTER in dB, new PAN, faders A/B (level, DJ filter, FX wet, gate / swing, complexity, fill, roll)
+- Pitch wheel ±12 semitones (calibration: GLOBAL page, KNOB BANK three times), mod wheel = filter throw
+- The FM-1 build of CHOPPAH stays byte-identical; the SMK code is behind `BOARD=smk37`
+
+Full control table: `SMK37.md` in the source (see below).
+
+## Install
+
+Download `choppah-smk37.fwsc` from the release, check its SHA-256, then with the port kit's installer:
+
+```
+python3 fm1_install.py choppah-smk37.fwsc
+```
+
+(needs `pip install mido python-rtmidi`). Back to the stock firmware: install M-VAVE's `SMK-37 Pro_016.fwsc` the same
+way. The installer writes only the app, loader and settings areas; calibration and Bluetooth pairing are never touched.
+Flashing is at your own risk.
+
+## Source
+
+The source is three patch series on top of the upstream projects (CHOPPAH `8068c7a`, fm1-base `c8e0599`,
+felucca-bsp `18eadad`). `apply.sh` clones them and applies the patches; `BOARD=smk37 ./build.sh` then rebuilds the
+release image bit-for-bit.
+
+## Known issues (beta 1)
+
+- FX library pads (12–16): after a hit all pad LEDs light up
+- Hold-to-loop on white keys works on some keys only
+- MATHCORE keeps playing after SEQ stop in some cases
+- TAP page BPM digits clipped while a pad is held; LOOP page text overflows
+- HALF/DOUBLE and TAPE STOP: knob changes while held don't stick
+
+## Licences and credits
+
+CHOPPAH (profikid), fm1-base (Charles Vestal), felucca-bsp (hugelton), SMK-37 board layer (genkigenki) — each under its
+own licence (MPL-2.0 / Apache-2.0 / GPL-3.0, see the upstream repositories); these patches follow the files they change.
+Not affiliated with M-VAVE. No M-VAVE firmware is included.
