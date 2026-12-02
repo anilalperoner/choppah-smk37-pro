@@ -12,16 +12,33 @@ M-VAVE FM-1) to the **M-VAVE SMK-37 Pro** keyboard, made with the
 
 Full control table: `SMK37.md` in the source (see below).
 
+## Before you install
+
+1. **Make a full flash backup first.** Do not flash anything without one. Follow section 3, "Full flash backup", of the
+   port kit's [update and recovery guide](https://github.com/genkigenki/fm1-to-smk37/blob/main/docs/02-update-and-recovery.md):
+   two 1 MiB dumps with the same SHA-256, `trimdat` at offset `0xC1224`, kept in two places. The ranges
+   `0xC0000-0xC1FFF` (Bluetooth pairing and calibration) and `0xFF000-0xFFFFF` are unique to your unit; the dump is
+   the only way back if they are ever damaged.
+2. **Start from the stock firmware, M-VAVE V016** (`SMK-37 Pro_016`). If another custom firmware is installed (Skiff,
+   AMB-1, OpenVALive ...), go back to V016 first, then install CHOPPAH.
+
 ## Install
 
-Download `choppah-smk37.fwsc` from the [releases](../../releases), check its SHA-256, then with the port kit's installer:
+Download `choppah-smk37.fwsc` from the [releases](../../releases), check its SHA-256 (`SHA256.txt`), then with the
+port kit's installer:
 
 ```
 python3 fm1_install.py choppah-smk37.fwsc
 ```
 
-(needs `pip install mido python-rtmidi`). Back to the stock firmware: install M-VAVE's `SMK-37 Pro_016.fwsc` the same
-way. The installer writes only the app, loader and settings areas; calibration and Bluetooth pairing are never touched.
+(needs `pip install mido python-rtmidi`; on the SMK-37 the installer uses the classic, whole-package install).
+
+**What it writes:** only the app area, the loader and the settings area. **It never touches the Bluetooth pairing or
+the calibration data** (`0xC0000-0xC1FFF`), nor the other protected ranges; the firmware's flash code refuses those
+addresses by itself.
+
+**Back to stock:** install M-VAVE's `SMK-37 Pro_016.fwsc` the same way.
+
 Flashing is at your own risk.
 
 ## Source
