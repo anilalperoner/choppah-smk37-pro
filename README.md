@@ -39,6 +39,9 @@ addresses by itself.
 
 **Back to stock:** install M-VAVE's `SMK-37 Pro_016.fwsc` the same way.
 
+**Tested round trip** (2 Dec 2026, one unit): CHOPPAH beta 1 → stock V016 → CHOPPAH beta 1, both with this installer
+(classic install, no errors). Earlier the same unit went Skiff → V016 → CHOPPAH.
+
 Flashing is at your own risk.
 
 ## Source
