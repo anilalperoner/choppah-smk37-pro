@@ -18,7 +18,8 @@ Full control table: `SMK37.md` in the source (see below).
    port kit's [update and recovery guide](https://github.com/genkigenki/fm1-to-smk37/blob/main/docs/02-update-and-recovery.md):
    two 1 MiB dumps with the same SHA-256, `trimdat` at offset `0xC1224`, kept in two places. The ranges
    `0xC0000-0xC1FFF` (Bluetooth pairing and calibration) and `0xFF000-0xFFFFF` are unique to your unit; the dump is
-   the only way back if they are ever damaged.
+   the only way back if they are ever damaged. One command on Linux, with a check:
+   [smk37-first-backup](https://github.com/anilalperoner/smk37-first-backup).
 2. **Start from the stock firmware, M-VAVE V016** (`SMK-37 Pro_016`). If another custom firmware is installed (Skiff,
    AMB-1, OpenVALive ...), go back to V016 first, then install CHOPPAH.
 
@@ -66,6 +67,11 @@ the upstream projects and applies the patches; `BOARD=smk37 ./build.sh` then reb
   the `smk37` branches, `BOARD=smk37 ./build.sh` (the FM-1 build must stay byte-identical: `./build.sh`), then attach
   your patches (`git format-patch`) to an issue or open a pull request here.
 - Test on a real SMK-37 with a full flash backup made first, and say which unit you tested on.
+
+## Port your own
+
+How this port was made, step by step: [smk37-porting-guide](https://github.com/anilalperoner/smk37-porting-guide).
+A starter firmware that reads every control: [hello-smk37](https://github.com/anilalperoner/hello-smk37).
 
 ## Licences and credits
 
