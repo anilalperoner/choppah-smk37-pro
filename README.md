@@ -58,6 +58,15 @@ the upstream projects and applies the patches; `BOARD=smk37 ./build.sh` then reb
 - TAP page BPM digits clipped while a pad is held; LOOP page text overflows
 - HALF/DOUBLE and TAPE STOP: knob changes while held don't stick
 
+## Contributing
+
+- **Found a problem?** Open an [issue](../../issues): your model (Pro / Elite / MKE-P37), the firmware you came from,
+  what you did and what happened. A photo of the screen helps.
+- **Have a fix?** The source is the patch series in the release's source zip: run `sh apply.sh`, change the code on
+  the `smk37` branches, `BOARD=smk37 ./build.sh` (the FM-1 build must stay byte-identical: `./build.sh`), then attach
+  your patches (`git format-patch`) to an issue or open a pull request here.
+- Test on a real SMK-37 with a full flash backup made first, and say which unit you tested on.
+
 ## Licences and credits
 
 CHOPPAH (profikid), fm1-base (Charles Vestal), felucca-bsp (hugelton), SMK-37 board layer (genkigenki) — each under its
