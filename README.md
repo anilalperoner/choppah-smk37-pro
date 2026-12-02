@@ -27,7 +27,7 @@ Flashing is at your own risk.
 ## Source
 
 The source is three patch series on top of the upstream projects (CHOPPAH `8068c7a`, fm1-base `c8e0599`,
-felucca-bsp `18eadad`), in `choppah-smk37-beta1-kaynak.zip` on the release. Unzip it and run `sh apply.sh`: it clones
+felucca-bsp `18eadad`), in `choppah-smk37-pro-beta1-source.zip` on the release. Unzip it and run `sh apply.sh`: it clones
 the upstream projects and applies the patches; `BOARD=smk37 ./build.sh` then rebuilds the release image bit-for-bit.
 
 ## Known issues (beta 1)
